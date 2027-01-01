@@ -2,8 +2,8 @@
 <!-- Copyright (c) 2026 zddm5. All rights reserved. See LICENSE. Audio samples, the MP3 encoder and the font are third-party: see THIRD-PARTY.md -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Backtrack</title>
-<meta name="description" content="Backtrack: type your chords, set the beats, time and speed, and play along with guitar, piano and drums. Runs entirely in your browser.">
+<title>Km3l</title>
+<meta name="description" content="Km3l: type your chords, set the beats, time and speed, and play along with guitar, piano and drums. Runs entirely in your browser.">
 <style>
 @font-face{font-family:Outfit;src:url(vendor/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a09);--ink:light-dark(#24100e,#fbeceb);--dim:light-dark(#76605d,#c5a5a1);--soft:light-dark(#f8e9e7,#351614);--line:light-dark(#e5cecb,#542825);--red:light-dark(#c9352b,#8f221b);--pick:#ffd84a;--card:light-dark(#fff,#fff4f2);--key:#24100e}
@@ -49,7 +49,7 @@ h1{font-size:32px;line-height:1.05;font-weight:700}
 #top #add{min-height:92px;width:100%;border:2px dashed #ffffff90;font-size:16px;font-weight:600}
 </style>
 <section id="top"><div class="wrap">
-  <div class="row"><h1>Backtrack</h1><div class="row" style="margin:0"><button id="undo" disabled>Undo</button><button id="clear">Clear</button></div></div>
+  <div class="row"><h1>Km3l</h1><div class="row" style="margin:0"><button id="undo" disabled>Undo</button><button id="clear">Clear</button></div></div>
   <label class="dim" for="song" style="color:#fff">Play a song</label>
   <select id="song"></select>
   <div id="parts" role="group" aria-label="Part of the song"></div>
@@ -599,7 +599,7 @@ async function toMp3(buf){
 }
 $('mp3').onclick=async()=>{
   if(!S.ch.length||!ready)return;const b=$('mp3');b.disabled=true;say('Making the MP3…');
-  try{const blob=await toMp3(await mix(+$('reps').value));await saver.save({filename:((S.name||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'backtrack')+'.mp3',data:blob});say('MP3 saved')}
+  try{const blob=await toMp3(await mix(+$('reps').value));await saver.save({filename:((S.name||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'km3l')+'.mp3',data:blob});say('MP3 saved')}
   catch(e){say(e&&e.code==='declined'?'Download cancelled':e&&e.code==='host_unavailable'?'This app cannot save files. Open the page in a browser to download.':'The MP3 could not be saved here')}
   b.disabled=false;
 };

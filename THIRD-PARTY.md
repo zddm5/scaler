@@ -1,4 +1,4 @@
-# Third-party material in Backtrack
+# Third-party material in Km3l
 
 These parts are not owned by zddm5 and stay under their own licences. The
 "all rights reserved" notice covers everything else.
